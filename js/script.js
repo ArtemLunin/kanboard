@@ -2411,6 +2411,7 @@ window.addEventListener('DOMContentLoaded', () => {
 		if (data) {
 			menu.textContent = '';
 			let tStatus = 0, cStatus = 0, sStatus = 0;
+			let subsStatus = 0;
 			let tMenu = 0, cMenu = 0, sMenu = 0;
 			if (!!data.success) {
 				if (data.success.answer.user === 'defaultUser') {
@@ -2478,11 +2479,12 @@ window.addEventListener('DOMContentLoaded', () => {
 								collapsableSMenu.push(fillSimpleMenuItem('templatesDDP', accessType, 'data-group-name="sde" data-page-name="sPre-DDP Template"', 'sPre-DDP Template'));
 								collapsableSMenu.push(fillSimpleMenuItem('ddp', accessType, 'data-group-name="sde" data-page-name="sPre-DDP"', 'sPre-DDP'));
 								sStatus = 0;
+								subsStatus = 1;
 								sMenu = 1;
 							} else {
 								menu.insertAdjacentHTML('beforeend', simpleMenuItem);
 							}
-							if (!!sectionChildren[sectionName] && typeof sectionChildren[sectionName] === 'object' && !Array.isArray(sectionChildren[sectionName]) && sStatus == 1) {
+							if (!!sectionChildren[sectionName] && typeof sectionChildren[sectionName] === 'object' && !Array.isArray(sectionChildren[sectionName]) && subsStatus == 1) {
 								let ins_pos = 2;
 								sectionAttr = 'dip';
 								for (const [key, value] of Object.entries(sectionChildren[sectionName])) {
@@ -5433,7 +5435,6 @@ window.addEventListener('DOMContentLoaded', () => {
 	});
 
 	morSelector.addEventListener('change', function(e) {
-		console.log('morSelector');
 		const target = e.target;
 		if (target.dataset.morType == undefined || target.dataset.morType != target.options[target.selectedIndex].dataset.morType) {
 			target.dataset.morType = target.options[target.selectedIndex].dataset.morType;
@@ -6414,6 +6415,7 @@ window.addEventListener('DOMContentLoaded', () => {
 				morForReleaseFlag.value = '1';
 				break;
 		}
+		morSite2Sites();
 	};
 
 	const getChassisTags = (chassis_id) => {

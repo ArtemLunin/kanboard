@@ -377,9 +377,19 @@ class ProjectUtils extends \helperUtils\helperUtils {
                 }
                 continue;
             }
-            if (isset($projectGroup["users"]) && ($usersGroup = json_decode($projectGroup["users"]))) {
+            if (isset($projectGroup["users"]) /*&& ($usersGroup = json_decode($projectGroup["users"]))*/) {
+                // $this->errorLog('projectGroup:' . print_r($projectGroup, true));
+                $usersGroup = json_decode($projectGroup["users"]);
+                $checkRoot = $this->getRootAccess();
+                if (!$usersGroup) {
+                    if ($checkRoot) {
+                        $usersGroup = [SUPER_USER];
+                    } else {
+                        continue;
+                    }
+                }
                 foreach ($usersGroup as $userGroup) {
-                    if ($userGroup === $this->userName || $this->getRootAccess()) {
+                    if ($userGroup === $this->userName || $checkRoot) {
                         $availGroups[] = [
                             "id"    => $projectGroup["id"],
                             "name"  => $projectGroup["name"],
@@ -391,6 +401,7 @@ class ProjectUtils extends \helperUtils\helperUtils {
                 }
             }
         }
+        // $this->errorLog('sub_groups:' . print_r($sub_groups, true));
         foreach ($availGroups as $key => $availGroup) {
             if (isset($sub_groups[$availGroups[$key]["name"]])) {
                 $availGroups[$key]["sub_groups"] = $sub_groups[$availGroups[$key]["name"]];

@@ -361,6 +361,11 @@ class databaseUtils {
 						$one_right['pageName'] = 'Request';
 					}
 				});
+				array_walk($rights, function (&$one_right) {
+					if ($one_right['sectionName'] == 'sde') {
+						$one_right['sectionName'] = 'SDE';
+					}
+				});
 			}
 			$this->unauthorized = false;
 			if ($result['user_name'] === SUPER_USER) {
